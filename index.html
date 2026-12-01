@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CX Fit Knysna</title>
+<meta name="description" content="CX Fit, 22 Trotter Street, Knysna. Small group classes, personal training with Sam, the Back Programme, and Train Solo: the whole gym to yourself for the time you book.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;600;800&family=Cabin+Sketch:wght@400;700&display=swap">
+<style>
+/* Layout: whitewashed-brick light pages, one sticky menu, five views switched in place; blue paint-stroke highlights carry the brand */
+:root{
+  --bg:#F2F1EC; --panel:#FFFFFF; --sand:#E6E4DD; --line:#D3D0C6;
+  --ink:#141414; --muted:#4A4843; --blue:#1EA7E1; --blue-ink:#0B5E85;
+  --chalk:#23272A; --wa:#25D366; --chalk-ink:#F2F1EC; --wood:#5A4632;
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Cabin Sketch','Comic Sans MS',cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+a{color:var(--ink)}
+a:hover{color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--blue-ink);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header: one row on desktop; on tablets and phones a slim logo row plus a row of tabs that stays visible */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px 24px;padding-block:10px}
+.brand{font-family:var(--display);font-size:30px;letter-spacing:1px;text-decoration:none;color:var(--ink);line-height:1}
+.brand img.logo{height:52px;width:auto;display:block}
+.brand:has(img){display:flex;flex-direction:column;align-items:center;gap:4px}
+.brand-tag{font-family:var(--body);font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap;line-height:1}
+.mark{background:var(--blue);color:var(--ink);padding:0 8px}
+nav{margin-left:auto;min-width:0}
+nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
+nav a{display:block;text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{border-bottom-color:var(--blue)}
+.lbl-s{display:none}
+.view [id]{scroll-margin-top:100px}
+@media (max-width:1000px){
+  .bar{flex-wrap:wrap;padding-block:8px 0;row-gap:4px}
+  .brand img.logo{height:34px}
+  .brand-tag{font-size:8px;letter-spacing:.1em}
+  .book-top{margin-left:auto}
+  nav{order:3;flex-basis:100%;margin-left:0}
+  nav ul{flex-wrap:nowrap;justify-content:space-between;gap:0 10px}
+  nav a{font-size:14px;padding:9px 2px 8px}
+}
+@media (max-width:640px){
+  .lbl-l{display:none}
+  .lbl-s{display:inline}
+  nav ul{gap:0 4px;overflow-x:auto;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{font-size:13px}
+  .book-top.btn.small{padding:8px 12px;font-size:12px}
+}
+
+/* buttons */
+.btn{display:inline-block;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:15px;padding:15px 26px;border:2px solid var(--ink);background:var(--ink);color:var(--panel);cursor:pointer;font-family:var(--body);transition:transform .15s}
+.btn:hover{color:var(--panel);transform:translateY(-2px)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:var(--ink)}
+.btn.blue:hover{color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--ink)}
+.btn.small{padding:10px 18px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* type */
+.eyebrow{font-weight:300;letter-spacing:6px;text-transform:uppercase;font-size:13px}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1}
+h1.display{font-size:clamp(48px,8vw,96px)}
+h2.display{font-size:clamp(36px,5vw,56px);line-height:1.05}
+h3.display{font-size:32px}
+.stroke{display:inline-block;background:var(--blue);padding:0 12px;transform:rotate(-1.5deg)}
+.lead{font-size:clamp(18px,2vw,20px);max-width:58ch}
+.muted{color:var(--muted)}
+
+/* sections */
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn{transition:none}}
+.sec{padding-block:72px}
+.sec.sand{background:var(--sand)}
+.sec.blueband{background:var(--blue)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.hero{padding-block:64px 80px}
+.hero-grid{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-grid > *{flex:1 1 420px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.card{background:var(--panel);display:flex;flex-direction:column}
+.card .in{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1}
+a.card{text-decoration:none;color:var(--ink);transition:transform .15s}
+a.card:hover{transform:translateY(-3px);color:var(--ink)}
+.more{font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px;margin-top:auto}
+.ph{background:#D6D3CA;border:2px dashed #9A978E;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:14px;min-height:200px}
+.card .ph{border-width:0 0 2px 0}
+.todo{border:2px dashed #9A978E;color:var(--muted);padding:10px 14px;font-size:14px;align-self:flex-start}
+.num{font-family:var(--display);font-size:46px;line-height:1}
+.step{background:var(--panel);padding:30px;display:flex;flex-direction:column;gap:10px}
+
+/* chalkboard */
+.board-frame{overflow-x:auto;border:10px solid var(--wood);background:var(--chalk)}
+.board{padding:clamp(10px,2.6vw,26px);display:grid;grid-template-columns:clamp(46px,12vw,120px) repeat(5,minmax(0,1fr));gap:clamp(5px,1.3vw,12px);font-family:var(--hand);color:var(--chalk-ink);font-size:clamp(11px,2.2vw,21px);line-height:1.15;text-align:center;hyphens:auto;overflow-wrap:break-word}
+.board .d{font-size:clamp(11px,2.9vw,27px);font-weight:700}
+.board .t{text-align:left;font-size:clamp(11px,2vw,19px);align-self:center}
+.board .c{border:2px solid var(--chalk-ink);padding:clamp(5px,1.2vw,10px) clamp(2px,.7vw,6px)}
+.board .c.lift{border-color:var(--blue);color:var(--blue)}
+.board .c.back{border-style:dashed}
+.board .c.back-span{display:none}
+@media (max-width:900px){.board .c.back{display:none}.board .c.back-span{display:block;grid-column:2 / span 5;border-style:dashed}}
+@media (max-width:600px){.board-frame{border-width:6px}.board .c{border-width:1.5px}}
+.board .c.none{border:none;color:#8E918C}
+
+/* prices */
+.price{font-family:var(--display);font-size:50px;line-height:1}
+.price small{font-family:var(--body);font-size:16px}
+.card.hot{background:var(--blue)}
+
+/* footer */
+footer{background:var(--sand);border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:28px;padding-block:56px;font-size:16px}
+.foot h4{margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+.tag{font-family:var(--hand);font-size:30px}
+.photo{margin:0;position:relative;overflow:hidden;background:var(--sand);display:flex}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;max-width:100%}
+.photo figcaption{position:absolute;left:0;bottom:0;background:var(--panel);font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:8px 12px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:240px;gap:16px}
+.gallery .g-wide{grid-column:span 2}
+.gallery .ph{min-height:0}
+@media (max-width:700px){.gallery{grid-template-columns:minmax(0,1fr);grid-auto-rows:220px}.gallery .g-wide{grid-column:auto}}
+.quote{font-family:var(--hand);font-size:clamp(26px,3.5vw,38px);line-height:1.2;max-width:30ch}
+.art{position:relative;background:var(--sand);min-height:200px;overflow:hidden}
+.art.on-sand{background:var(--panel)}
+.art svg{position:absolute;top:14px;left:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.photo .art{flex:1;min-height:0}
+.card-img{height:200px}
+.also .card-img,.also .art{height:380px;min-height:380px}
+.photo.whole{background:#121212}
+.photo.whole img{object-fit:contain}
+.a-b{fill:var(--blue)}
+.a-f{fill:var(--ink)}
+.a-s{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.a-th{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.a-h{fill:none;stroke:var(--ink);stroke-linecap:round}
+.a-r{fill:none;stroke:var(--ink);stroke-width:9}
+.a-k{fill:none;stroke:var(--ink);stroke-width:12;stroke-linecap:round}
+.a-p{fill:var(--panel);stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
+.a-hole{fill:var(--panel)}
+.a-t{fill:var(--ink);font-family:var(--display);font-size:40px}
+.a-t2{fill:var(--ink);font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:2px}
+.art-tag{position:absolute;left:12px;top:12px;z-index:1;background:var(--panel);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:6px 10px}
+.park{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:var(--sand);padding:28px}
+.park-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+footer .foot{padding-bottom:110px}
+.fabs{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;font:800 14px var(--body);padding:12px 18px;min-height:48px;cursor:pointer;box-shadow:0 4px 14px rgba(20,20,20,.25)}
+.fab.ask{background:var(--ink);color:var(--panel)}
+.fab.wa{background:var(--wa);color:var(--ink)}
+.ask-panel{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--ink);box-shadow:0 10px 30px rgba(20,20,20,.25)}
+.ask-head{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 14px;background:var(--ink);color:var(--panel)}
+.ask-head p{font-family:var(--display);font-size:22px;text-transform:uppercase}
+.ask-x{background:none;border:0;color:var(--panel);font-size:28px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+.ask-log{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.msg{max-width:88%;padding:10px 12px;font-size:15px;line-height:1.45}
+.msg.bot{background:var(--sand);align-self:flex-start}
+.msg.me{background:var(--blue);align-self:flex-end}
+.msg a{display:inline-block;margin-top:6px;font-weight:800}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line);max-height:132px;overflow-y:auto}
+.ask-chip{border:1.5px solid var(--ink);background:var(--panel);font:600 13px var(--body);padding:7px 10px;cursor:pointer;color:var(--ink)}
+.ask-form{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}
+.ask-form input{flex:1;min-width:0;font:15px var(--body);padding:10px;border:1.5px solid var(--ink);color:var(--ink);background:var(--panel)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tier{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-block:8px;font-variant-numeric:tabular-nums}
+.tier strong{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.book-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.book-cta p{flex:1 1 260px;min-width:0}
+.btn.big{font-size:18px;padding:20px 34px}
+@media (max-width:640px){.btn.big{width:100%;text-align:center}}
+.price-note{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin:0;background:var(--ink);color:var(--panel);font-weight:800;font-size:clamp(16px,2vw,20px);letter-spacing:.5px;padding:10px 16px}
+.price-note span{background:var(--blue);color:var(--ink);padding:2px 8px;text-transform:uppercase;letter-spacing:1px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px;align-items:start}
+.review{margin:0;background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--blue)}
+.review .stars{margin:0;color:var(--ink);font-size:20px;letter-spacing:3px}
+.review blockquote{margin:0;font-size:17px;line-height:1.6}
+.review figcaption{font-weight:800;font-size:14px;letter-spacing:.5px}
+.cal-embed{background:var(--panel);border:2px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
+.cal-embed iframe{display:block;width:100%;height:720px;border:0}
+@media (max-width:700px){.cal-embed{padding:10px}.cal-embed iframe{height:1400px}}
+.rate-box{border:2px solid var(--ink);background:var(--panel);padding:30px;display:flex;flex-direction:column;gap:12px}
+</style>
+<link rel="icon" type="image/png" href="images/logo-mark.png">
+</head>
+<body>
+
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-go="home"><img class="logo" src="images/logo-mark.png" alt="CX Fit home"><span class="brand-tag" aria-hidden="true">Where the magic happens</span></a>
+    <nav id="mainNav" aria-label="Main">
+      <ul>
+        <li class="nav-home"><a href="#home" data-go="home">Home</a></li>
+        <li><a href="#solo" data-go="solo">Train Solo</a></li>
+        <li><a href="#classes" data-go="classes">Classes</a></li>
+        <li><a href="#training" data-go="training" aria-label="Personal Training"><span class="lbl-l">Personal Training</span><span class="lbl-s">PT</span></a></li>
+        <li><a href="#sam" data-go="sam" aria-label="About Sam"><span class="lbl-l">About Sam</span><span class="lbl-s">Sam</span></a></li>
+        <li><a href="#prices" data-go="prices">Prices</a></li>
+      </ul>
+    </nav>
+    <a class="btn blue small book-top" href="https://calendar.app.google/Z3HzFiu29wNmAUkw7">Book the gym</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="stack">
+        <p class="eyebrow">22 Trotter Street · Knysna</p>
+        <h1 class="display">The whole gym.<br><span class="stroke">Just you.</span></h1>
+        <p class="lead">Train Solo turns CX Fit into your private training space, exclusively yours for the hours you book. Every rack, bar, ring and band to yourself, 7 days a week. No crowds, no waiting.</p>
+        <div class="row">
+          <a class="btn blue" href="https://calendar.app.google/Z3HzFiu29wNmAUkw7">Book Train Solo</a>
+          <a class="btn ghost" href="#classes" data-go="classes">See the classes</a>
+        </div>
+      </div>
+      <figure class="photo" style="min-height:420px"><img src="images/kitwall2.jpg" alt="The CX Fit gym, empty and ready: rowing machine, plyo boxes, battle ropes and a full rack of dumbbells and kettlebells under the #GETOFFTHECOUCH sign" style="object-position:50% 45%"></figure>
+    </div>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap stack" style="gap:36px">
+      <div class="stack" style="gap:10px">
+        <p class="eyebrow">Train Solo</p>
+        <h2 class="display">How it works</h2>
+      </div>
+      <div class="grid">
+        <div class="step"><p class="num">01</p><h3>Book your time</h3><p>Pick a free slot on the online booking calendar, any day of the week.</p></div>
+        <div class="step"><p class="num">02</p><h3>Pay</h3><p>Sam sends you a payment link by email or WhatsApp. Pay by card, including overseas cards.</p></div>
+        <div class="step"><p class="num">03</p><h3>Get your code</h3><p>Once you've paid, Sam sends you the code for the lock box and instructions for using the gym.</p></div>
+        <div class="step"><p class="num">04</p><h3>Train</h3><p>Collect the key from the lock box and let yourself in. The whole space is yours for the time you booked.</p></div>
+      </div>
+      <p class="notice"><strong>Pay before you train.</strong> Your booking is only confirmed once you've paid. <strong>Monthly members</strong> pay once a month, then book as many slots as they like on the calendar.</p>
+      <p class="lead">R250 for a drop-in, or R750 a month to train as often as you like. No contracts and no debit orders.</p>
+      <div class="row">
+        <a class="btn blue" href="https://calendar.app.google/Z3HzFiu29wNmAUkw7">Book Train Solo</a>
+        <a class="btn ghost" href="#solo" data-go="solo">More about Train Solo</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap stack" style="gap:36px">
+      <h2 class="display">Also at CX Fit</h2>
+      <div class="grid also" style="grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))">
+        <a class="card" href="#classes" data-go="classes">
+          <figure class="photo card-img"><img loading="lazy" src="images/class2.jpg" alt="A CX Fit class in action on mats, a spin bike and a rowing machine"></figure>
+          <div class="in"><h3 class="display">Group classes</h3><p>HIIT, 30-minute early HIIT and Lift Heavy Sh¡t. R1,800 a month for as many classes as you like.</p><p class="more">See the timetable →</p></div>
+        </a>
+        <a class="card" href="#training" data-go="training">
+          <figure class="photo card-img whole"><img loading="lazy" src="images/samportrait.jpg" alt="Sam, owner and coach at CX Fit, sitting with her arms folded"></figure>
+          <div class="in"><h3 class="display">Personal training</h3><p>One-on-one sessions with Sam, built around you and what you want to get out of it.</p><p class="more">Find out more →</p></div>
+        </a>
+        <a class="card" href="#classes" data-go="classes" data-jump="back">
+          <figure class="photo card-img"><img loading="lazy" src="images/balls2.jpg" alt="Stability ball, balance trainer and foam roller on the gym floor"></figure>
+          <div class="in"><h3 class="display">Back Programme</h3><p>A daily class for people recovering from a back injury, and anyone after a stronger core, glutes and legs.</p><p class="more">Find out more →</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap stack" style="gap:30px">
+      <div class="stack" style="gap:10px">
+        <p class="eyebrow">Photos</p>
+        <h2 class="display">Inside CX Fit</h2>
+      </div>
+      <div class="gallery">
+        <figure class="photo g-wide"><img loading="lazy" src="images/class2.jpg" alt="A CX Fit class training on mats, a spin bike and a rowing machine"><figcaption>Class time</figcaption></figure>
+        <figure class="photo"><img loading="lazy" src="images/group.jpg" alt="A group of CX Fit members smiling together"><figcaption>The crew</figcaption></figure>
+        <figure class="photo"><img loading="lazy" src="images/rings.jpg" alt="Rings, straps and bands in front of the whitewashed brick wall"><figcaption>The rig, rings and bands</figcaption></figure>
+        <figure class="photo"><img loading="lazy" src="images/dipbars.jpg" alt="Dip bars and an ab mat on the gym floor, with dumbbells, kettlebells and mats behind"><figcaption>Dip bars</figcaption></figure>
+        <figure class="photo"><img loading="lazy" src="images/dumbbells.jpg" alt="A rack of dumbbells from light to 15 kg"><figcaption>Dumbbells</figcaption></figure>
+        <figure class="photo"><img loading="lazy" src="images/kettlebells.jpg" alt="A row of kettlebells from 2 kg upwards under the dumbbell rack"><figcaption>Kettlebells</figcaption></figure>
+        <figure class="photo g-wide"><img loading="lazy" src="images/balls2.jpg" alt="Stability ball, balance trainer and foam roller on the gym floor"><figcaption>Recovery kit</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="reviews">
+    <div class="wrap stack" style="gap:30px">
+      <div class="stack" style="gap:10px"><p class="eyebrow">Reviews</p><h2 class="display">What people say</h2></div>
+      <div class="reviews">
+        <figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>After years of debilitating back pain and trying everything from physiotherapists to pain specialists, I started Sam’s back programme while still on chronic pain medication. Today, I’m almost completely pain-free, off my medication and attending regular gym classes. Sam’s constant attention to my limitations means I always feel safe and supported, even as I push myself further. My recovery has been remarkable, and I credit Sam’s expertise, care and guidance for getting me here. I can’t recommend her highly enough!</blockquote><figcaption>Gillian C. · Google review</figcaption></figure>
+        <figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>The group classes are short, intense and fun. Just when you think you are in control, Sam surprises you with a new challenge! Thanks Sam!</blockquote><figcaption>Marike V. · Google review</figcaption></figure>
+        <figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Been training there since 2019. It has made such a difference to fitness and strength. Sam helped a lot with my recovery from an injury, as she was watched every move I made.</blockquote><figcaption>Eleste B. · Google review</figcaption></figure>
+        <figure class="review"><p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p><blockquote>Sam is the best trainer in town. Always there to correct and motivate. I love going to class, workouts are great and varied. Never a dull moment. Join in or regret it 😉💪</blockquote><figcaption>Sonja v.T. · Google review</figcaption></figure>
+        </div>
+      <a class="btn" style="align-self:flex-start" href="https://www.google.com/search?q=cxfit+knysna#lrd=0x1e78eb7f53ba4bc1:0xe54368b018f122,1,,,,">Read all our Google reviews</a>
+    </div>
+  </div>
+
+  <div class="sec" id="first">
+    <div class="wrap stack" style="gap:32px">
+      <div class="stack" style="gap:10px">
+        <p class="eyebrow">New to CX Fit?</p>
+        <h2 class="display">First time here?</h2>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))">
+        <div class="step"><h3>What to expect</h3><p>No mirrors and no posing. Tell Sam about any injuries before you start and she'll show you the moves.</p></div>
+        <div class="step"><h3>What to bring</h3><p>Comfortable clothes, trainers, a water bottle and a towel. There's a toilet and shower on site.</p></div>
+        <div class="step"><h3>When to arrive</h3><p>Arrive 5 minutes early so you have time to park. If there's a class before yours, please wait for it to finish before you come in.</p></div>
+      </div>
+      <div class="park">
+        <div class="stack" style="gap:12px;flex:1 1 420px;min-width:0">
+          <h3 class="display" style="font-size:36px">Getting here and parking</h3>
+          <p><strong>22 Trotter Street, Knysna Central</strong></p>
+          <ul class="park-list">
+            <li>There are only <strong>3 parking spots</strong> in front of the gym. Please don't double park.</li>
+            <li>Please <strong>don't park at the vet</strong> next door.</li>
+            <li>There's <strong>plenty of parking opposite So-Ca on Hedge Street</strong>, just around the corner.</li>
+          </ul>
+        </div>
+        <div class="stack" style="gap:12px;flex:0 1 300px">
+          <a class="btn blue" href="https://www.google.com/maps/search/?api=1&amp;query=22+Trotter+Street%2C+Knysna">Open the gym in Google Maps</a>
+          <a class="btn ghost" href="https://maps.app.goo.gl/ebKmmR4SMLNVB9aP6">Find Hedge Street parking</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec blueband">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between">
+      <h2 class="display" style="font-size:clamp(40px,6vw,64px);flex:1 1 420px">No mirrors. No frills.<br>For real people.</h2>
+      <div class="stack" style="gap:12px;align-items:flex-start"><p class="tag">#getoffthecouch</p><a class="btn" href="#prices" data-go="prices">See all prices</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAIN SOLO -->
+<section class="view" id="v-solo">
+  <div class="sec sand" id="book">
+    <div class="wrap stack" style="gap:30px">
+      <div class="stack" style="gap:10px">
+        <p class="eyebrow">Train Solo · how it works</p>
+        <h2 class="display">Book, pay, train</h2>
+      </div>
+      <div class="book-cta">
+        <a class="btn blue big" href="https://calendar.app.google/Z3HzFiu29wNmAUkw7">Book your time now</a>
+        <p>Or pick a time on the calendar below. Sam will then send you a payment link.</p>
+      </div>
+      <div class="grid">
+        <div class="step"><p class="num">01</p><h3>Book your time</h3><p>Pick a free slot on the online booking calendar, any day of the week.</p><a class="btn blue small" style="align-self:flex-start;margin-top:6px" href="https://calendar.app.google/Z3HzFiu29wNmAUkw7">Open the calendar</a></div>
+        <div class="step"><p class="num">02</p><h3>Pay</h3><p>Sam sends you a payment link by email or WhatsApp. Pay by card, including overseas cards.</p></div>
+        <div class="step"><p class="num">03</p><h3>Get your code</h3><p>Once you've paid, Sam sends you the code for the lock box and instructions for using the gym.</p></div>
+        <div class="step"><p class="num">04</p><h3>Train</h3><p>Collect the key from the lock box and let yourself in. The whole space is yours for the time you booked.</p></div>
+      </div>
+      <p class="notice"><strong>Pay before you train.</strong> Your booking is only confirmed once you've paid. <strong>Monthly members</strong> pay once a month, then book as many slots as they like on the calendar.</p>
+      <div class="cal-embed"><h3 class="display" style="font-size:32px">Pick your time</h3><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1CXBvzaooGHH7y5SmZ7FdJVtkgEzFRYRHi6jMpNj8htQp7b2hQR5zfz827GR3uF3egIB_sjRce?gv=true" title="Train Solo booking calendar" loading="lazy"></iframe></div>
+      <p>Questions? WhatsApp Sam on <strong>076 576 9887</strong>.</p>
+    </div>
+  </div>
+
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="stack">
+        <p class="eyebrow">Train Solo · private training space</p>
+        <h1 class="display">Your time. Your space.<br><span class="stroke">Your pace.</span></h1>
+        <p class="lead">A private training space at 22 Trotter Street, all yours for the time you book, outside class times. Afternoons, evenings and weekends. No crowds. No waiting. Train alone, or choose who you train with.</p>
+        <div class="row">
+          <a class="btn blue" href="https://calendar.app.google/Z3HzFiu29wNmAUkw7">Book now</a>
+          
+        </div>
+      </div>
+      <div class="rate-box" style="flex:0 1 380px">
+        <p class="price-note"><span>New prices</span> from 1 January 2027</p>
+        <div class="tier"><span>Drop-in, one session</span><strong>R250</strong></div>
+        <div class="tier"><span>Membership, per month</span><strong>R750</strong></div>
+        <p>Members can train as often as they like, 7 days a week.</p>
+        <p class="muted">Prices are per person. No contracts and no debit orders.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap hero-grid">
+      <div class="stack">
+        <h2 class="display">What you get</h2>
+        <p class="lead">The full gym, set up for CrossFit-type and functional training workouts: barbells, dumbbells, kettlebells, rings, an assault bike and more. No queue and nobody watching.</p><p><strong>Toilet and shower on site.</strong></p>
+      </div>
+      <figure class="photo" style="min-height:340px"><img loading="lazy" src="images/dipbars.jpg" alt="The gym empty and ready to use, with dip bars, dumbbells, kettlebells and mats"></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap stack" style="gap:36px">
+      <h2 class="display">Made for</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
+        <div class="step"><h3>Training with a friend</h3><p>Bring a training partner. Train Solo is priced per person.</p></div>
+        <div class="step"><h3>Skipping the audience</h3><p>New to lifting, or just prefer your own company? Learn at your own pace with no one around.</p></div>
+        <div class="step"><h3>Fitting round your day</h3><p>Train when it suits you instead of chasing a class time.</p></div>
+        <div class="step"><h3>Bringing your own coach</h3><p>Your trainer comes free, as long as you've paid for your session.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px">
+      <div class="stack">
+        <h2 class="display" style="font-size:42px">House rules</h2>
+        <p><strong>When you leave:</strong> set the alarm, lock the door and put the key back in the lock box. Sam sends you the full opening and closing steps.</p>
+      </div>
+      <div class="stack">
+        <h2 class="display" style="font-size:42px">Good to know</h2>
+        <div><h3 style="font-size:18px">How do I get in?</h3><p>Once you've paid, Sam sends you the code for the lock box, where you'll find the door key, along with instructions for using the gym.</p></div>
+        <div><h3 style="font-size:18px">What if I need to cancel?</h3><p>A drop-in must be used within 24 hours of payment, or it's forfeited. Members: if you miss a booked slot, it can't be moved.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSES -->
+<section class="view" id="v-classes">
+  <div class="wrap hero stack">
+    <p class="eyebrow">Group classes</p>
+    <h1 class="display">Whatever you train for,<br><span class="stroke">we've got you.</span></h1>
+    <p class="lead">Small classes, real coaching, no mirrors. One monthly membership gets you into every class on the board, as often as you like.</p>
+  </div>
+
+  <div class="wrap stack" style="gap:20px;padding-bottom:56px">
+    <h2 class="display">The board</h2>
+    <div class="board-frame">
+      <div class="board" lang="en">
+        <div></div><div class="d">MON</div><div class="d">TUES</div><div class="d">WED</div><div class="d">THURS</div><div class="d">FRI</div>
+        <div class="t">6:30–<wbr>7am</div><div class="c">30 min HIIT</div><div class="c">30 min HIIT</div><div class="c none">no class</div><div class="c">30 min HIIT</div><div class="c">30 min HIIT</div>
+        <div class="t">8–9am</div><div class="c">CX Fit HIIT</div><div class="c lift">Lift Heavy Sh¡t</div><div class="c">CX Fit HIIT</div><div class="c lift">Lift Heavy Sh¡t</div><div class="c">CX Fit HIIT</div>
+        <div class="t">9–10am</div><div class="c back">Back Programme</div><div class="c back">Back Programme</div><div class="c back">Back Programme</div><div class="c back">Back Programme</div><div class="c back">Back Programme</div><div class="c back-span">Back Programme · every weekday</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));padding-bottom:72px">
+    <div class="card"><figure class="photo card-img"><img loading="lazy" src="images/kettlebells.jpg" alt="A row of kettlebells under the dumbbell rack"></figure><div class="in"><p class="eyebrow" style="letter-spacing:3px">Mon, Tue, Thu, Fri · 6:30am</p><h3 class="display" style="font-size:34px">30 min HIIT</h3><p>The lighter-weights option, but no less intense. Short, sharp and to the point, so you're done before work.</p></div></div>
+    <div class="card"><figure class="photo card-img"><img loading="lazy" src="images/class2.jpg" alt="A CX Fit HIIT class training on mats, a spin bike and a rowing machine"></figure><div class="in"><p class="eyebrow" style="letter-spacing:3px">Mon, Wed, Fri · 8am</p><h3 class="display" style="font-size:34px">CX Fit HIIT</h3><p>An hour of functional and strength training, combined with short bursts of high-intensity interval training (HIIT). Lots of support, a good laugh, and you'll leave stronger.</p></div></div>
+    <div class="card"><figure class="photo card-img"><img loading="lazy" src="images/dumbbells.jpg" alt="A rack of dumbbells up to 15 kg"></figure><div class="in"><p class="eyebrow" style="letter-spacing:3px">Tue, Thu · 8am</p><h3 class="display" style="font-size:34px">Lift Heavy Sh¡t</h3><p>Exactly what it says. Barbell, dumbbell and kettlebell work built on the big lifts: squats, deadlifts, presses and rows. You'll learn the technique, then add weight week by week.</p></div></div>
+    <div class="card" id="back"><figure class="photo card-img"><img loading="lazy" src="images/balls2.jpg" alt="Stability ball, balance trainer and foam roller on the gym floor"></figure><div class="in"><p class="eyebrow" style="letter-spacing:3px">Mon to Fri · 9am</p><h3 class="display" style="font-size:34px">Back Programme</h3><p>For people recovering from a back injury, and anyone wanting a stronger core, glutes and legs. The class is based on Dr Jeff Winternheimer's back programme, a sequence of exercises designed to help people rehabilitate after back surgery, and to help people with back pain avoid surgery.</p><p>It starts by strengthening you through your existing bias, flexion (bending forwards) or extension (arching back), before adding load to the spine. Sam was so impressed by her personal training clients' results that she turned it into a group class, and she adds some of the exercises to her other classes too.</p><p>CX Fit is not affiliated with Dr Winternheimer. For more information about his programme, visit <a href="https://highperformancespine.com/">High Performance Spine</a>.</p><p class="notice" style="font-size:15px">If your doctor or physio has cleared you to train, you're welcome to join. If you're in acute pain, please see your doctor or physio first.</p></div></div>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap stack" style="gap:30px">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <h2 class="display">Prices</h2>
+        <p class="price-note"><span>New prices</span> from 1 January 2027</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))">
+        <div class="card hot"><div class="in"><p class="more" style="margin:0">Best value</p><h3>Monthly membership</h3><p class="price">R1,800</p><p>Every class on the board, as often as you like.</p></div></div>
+        <div class="card"><div class="in"><p class="more" style="margin:0">Flexible</p><h3>10-class bundle</h3><p class="price">R1,550</p><p>Any ten classes. No expiry date: use them at your own pace.</p></div></div>
+        <div class="card"><div class="in"><p class="more" style="margin:0">Try it</p><h3>Drop-in</h3><p class="price">R180</p><p>One class, no commitment.</p></div></div>
+        <div class="card"><div class="in"><p class="more" style="margin:0">Early birds</p><h3>30 min HIIT only</h3><p class="price">R800 <small>/month</small></p><p>The 6:30am class, four mornings a week.</p></div></div>
+      </div>
+      <a class="btn" style="align-self:flex-start" href="https://wa.me/27765769887">Join on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL TRAINING -->
+<section class="view" id="v-training">
+  <div class="wrap hero stack">
+    <p class="eyebrow">Personal training</p>
+    <h1 class="display">One coach.<br><span class="stroke">All about you.</span></h1>
+    <p class="lead">One-on-one sessions with Sam, planned around your body, your goals and where you're starting from.</p>
+    <a class="btn blue" style="align-self:flex-start" href="https://wa.me/27765769887">Enquire on WhatsApp</a>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap hero-grid">
+      <figure class="photo" style="min-height:420px"><img loading="lazy" src="images/coaching.jpg" alt="Sam coaching a client through a band-assisted pull-up" style="object-position:50% 30%"></figure>
+      <div class="stack">
+        <p class="eyebrow">Meet your coach</p>
+        <h2 class="display" style="font-size:64px">Sam</h2>
+        <p class="lead">Sam Housden is an ETASA-certified personal trainer with 15 years' experience. She owns CX Fit and coaches every class herself.</p>
+        <a class="more" href="#sam" data-go="sam">More about Sam →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap stack" style="gap:34px">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <h2 class="display">How it works</h2>
+      </div>
+      <div class="grid">
+        <div class="step" style="background:var(--sand)"><p class="num">01</p><h3>Have a chat</h3><p>Tell Sam what you want, what's held you back and any injuries she needs to know about.</p></div>
+        <div class="step" style="background:var(--sand)"><p class="num">02</p><h3>Get a plan</h3><p>Sessions built for you, whether that's getting stronger, moving better or coming back from an injury.</p></div>
+        <div class="step" style="background:var(--sand)"><p class="num">03</p><h3>Train together</h3><p>Coached through every rep, with the plan adjusted as you progress.</p></div>
+      </div>
+      <div class="row" style="justify-content:space-between;align-items:center;padding-top:20px">
+        <div class="stack" style="gap:6px">
+          <h2 class="display" style="font-size:42px">Prices</h2>
+          <p>One-on-one: R390 per 1-hour session<br>Two people training with Sam: R600 per 1-hour session</p>
+        </div>
+        <a class="btn" href="https://wa.me/27765769887">Book a first chat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SAM -->
+<section class="view" id="v-sam">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="stack">
+        <p class="eyebrow">Owner and coach</p>
+        <h1 class="display">Meet<br><span class="stroke">Sam.</span></h1>
+        <p class="lead">"I'm passionate about helping people take steps to improve themselves. I love the journey, and seeing people achieve things they never thought possible."</p>
+        <p>Sam is particularly interested in training women through the menopause transition and into their later years.</p>
+      </div>
+      <figure class="photo" style="min-height:460px"><img loading="lazy" src="images/sam.jpg" alt="Sam, owner and coach at CX Fit, smiling outside the gym with a puppy" style="object-position:50% 25%"><figcaption>Sam</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px">
+      <div class="step"><h3>Background</h3><p>A swimmer, a runner, a cyclist and now a rower, and always a CrossFitter. Sam has learnt a great deal through rehabilitating her own injuries and those of her clients.</p></div>
+      <div class="step"><h3>Qualifications</h3><p>Sam Housden is a certified personal trainer with the Exercise Teachers Academy South Africa (ETASA), with 15 years' experience. She completed her CrossFit Level 1 certificate in 2014.</p></div>
+      <div class="step"><h3>How she coaches</h3><p>"Training should be fun. A good trainer understands the ups and downs of life, especially during menopause, and makes the changes needed to keep the workout challenging and fun."</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap hero-grid">
+      <p class="quote">"The CrossFit way of training helped me understand how groups of people, with different issues and training needs, could all train together."</p>
+      <div class="stack" style="gap:14px">
+        <h2 class="display" style="font-size:40px">Train with Sam</h2>
+        <div class="row">
+          <a class="btn blue" href="#training" data-go="training">Personal training</a>
+          <a class="btn ghost" href="#classes" data-go="classes">Group classes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="view" id="v-prices">
+  <div class="wrap hero stack">
+    <p class="eyebrow">Prices</p>
+    <h1 class="display">What it <span class="stroke">costs.</span></h1>
+    <p class="lead">Every price in one place. All classes are charged the same way, so pick whatever suits how often you train.</p>
+    <p class="price-note"><span>New prices</span> from 1 January 2027</p>
+  </div>
+
+  <div class="sec sand">
+    <div class="wrap stack" style="gap:28px">
+      <h2 class="display">Group classes</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))">
+        <div class="card hot"><div class="in"><p class="more" style="margin:0">Best value</p><h3>Monthly membership</h3><p class="price">R1,800</p><p>Every class on the board, as often as you like.</p></div></div>
+        <div class="card"><div class="in"><p class="more" style="margin:0">Flexible</p><h3>10-class bundle</h3><p class="price">R1,550</p><p>Any ten classes. No expiry date: use them at your own pace.</p></div></div>
+        <div class="card"><div class="in"><p class="more" style="margin:0">Try it</p><h3>Drop-in</h3><p class="price">R180</p><p>One class of any kind, no commitment.</p></div></div>
+        <div class="card"><div class="in"><p class="more" style="margin:0">Early birds</p><h3>30 min HIIT only</h3><p class="price">R800 <small>/month</small></p><p>The 6:30am class, four mornings a week.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px">
+      <div class="rate-box">
+        <p class="eyebrow">Train Solo</p>
+        <h3 class="display" style="font-size:32px">Private training space</h3>
+        <div class="tier"><span>Drop-in, one session</span><strong>R250</strong></div>
+        <div class="tier"><span>Membership, per month</span><strong>R750</strong></div>
+        <p>Members train as often as they like, 7 days a week. Prices are per person. No contracts and no debit orders.</p>
+        <a class="more" href="#solo" data-go="solo">How it works →</a>
+      </div>
+      <div class="rate-box">
+        <p class="eyebrow">Personal training</p>
+        <h3 class="display" style="font-size:32px">Coached by Sam</h3>
+        <div class="tier"><span>One-on-one</span><strong>R390</strong></div>
+        <div class="tier"><span>Two people together</span><strong>R600</strong></div>
+        <p>Per 1-hour session.</p>
+        <a class="more" href="#training" data-go="training">Find out more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="stack" style="gap:6px">
+      <img loading="lazy" src="images/logo-full.png" alt="CX Fit, where the magic happens" style="width:230px;max-width:100%;height:auto;display:block">
+    </div>
+    <div><h4>Find us</h4><p>22 Trotter Street<br>Knysna Central<br><a href="https://www.google.com/maps/search/?api=1&amp;query=22+Trotter+Street%2C+Knysna">Open in Google Maps</a><br><a href="#first" data-go="home" data-jump="first">First time here?</a></p></div>
+    <div><h4>Talk to us</h4><p>Call or WhatsApp<br>076 576 9887</p></div>
+    <div><h4>Follow</h4><p><a href="https://www.instagram.com/cxfit.knysna/">Instagram @cxfit.knysna</a><br><a href="https://www.facebook.com/shousdentrainer101/">Facebook CX Fit</a></p></div>
+  </div>
+</footer>
+
+<div class="fabs" id="fabs">
+  <button class="fab ask" id="askBtn" type="button" aria-expanded="false" aria-controls="askPanel">Questions?</button>
+  <a class="fab wa" id="waBtn" href="https://wa.me/27765769887" aria-label="Message CX Fit on WhatsApp" style="text-decoration:none"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.7L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>WhatsApp</a>
+</div>
+
+<section class="ask-panel" id="askPanel" role="dialog" aria-label="Quick answers about CX Fit" hidden>
+  <div class="ask-head"><p>Quick answers</p><button class="ask-x" id="askClose" type="button" aria-label="Close">×</button></div>
+  <div class="ask-log" id="askLog" aria-live="polite"></div>
+  <div class="ask-chips" id="askChips"></div>
+  <form class="ask-form" id="askForm">
+    <label class="sr" for="askInput">Type a question</label>
+    <input id="askInput" type="text" placeholder="Type a question" autocomplete="off">
+    <button class="btn small" type="submit">Ask</button>
+  </form>
+</section>
+
+<script>
+(function(){
+  var views=['home','solo','classes','training','sam','prices'];
+
+  function show(name, jump){
+    if(views.indexOf(name)<0) name='home';
+    views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on', v===name);});
+    document.querySelectorAll('nav a[data-go]').forEach(function(a){
+      if(a.classList.contains('btn')) return;
+      if(a.dataset.go===name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(jump){ var el=document.getElementById(jump); if(el){ setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },30); return; } }
+    window.scrollTo(0,0);
+  }
+
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('a[data-go], a[data-jump]');
+    if(!a) return;
+    e.preventDefault();
+    var go=a.dataset.go || (document.querySelector('.view.on')||{}).id.replace('v-','');
+    show(go, a.dataset.jump);
+    try{ history.replaceState(null,'','#'+go); }catch(err){}
+  });
+
+
+
+  var start=(location.hash||'').replace('#','');
+  if(start==='book') show('solo','book'); else show(start||'home');
+
+
+
+
+  /* FAQ helper: fixed answers only, so it never makes anything up */
+  var MAPS='https://www.google.com/maps/search/?api=1&query=22+Trotter+Street%2C+Knysna';
+  var FAQ=[
+    {q:'What are your prices?', k:['price','cost','how much','fee','membership','drop','bundle','pay','rand'],
+     a:'New prices from January 2027: class membership is R1,800 a month for every class, as often as you like. A 10-class bundle is R1,550 and never expires, a class drop-in is R180, and the 6:30am 30-minute HIIT on its own is R800 a month. Train Solo is R250 for a drop-in or R750 a month. Personal training is R390 a session, or R600 for two people together.'},
+    {q:'When are the classes?', k:['class','time','when','schedule','timetable','morning','hiit','lift','today'],
+     a:'Classes run Monday to Friday. 30-minute HIIT is at 6:30am on Monday, Tuesday, Thursday and Friday. CX Fit HIIT is at 8am on Monday, Wednesday and Friday, and Lift Heavy Sh¡t is at 8am on Tuesday and Thursday. The Back Programme is at 9am every weekday.'},
+    {q:'How does Train Solo work?', k:['solo','hire','private','rent','whole gym','alone','hour','key','book the gym'],
+     a:'Train Solo is a private training space, all yours for the time you book, outside class times. It costs R250 for a drop-in, or R750 a month to train as often as you like. Book a time on the calendar, and Sam sends you a payment link by email or WhatsApp. Once you have paid, she sends you the lock-box code and instructions for using the gym.', link:['Open the booking calendar', 'https://calendar.app.google/Z3HzFiu29wNmAUkw7']},
+    {q:'Where do I park?', k:['park','car','parking','vet'],
+     a:'There are only 3 spots in front of the gym, so please don\'t double park, and please don\'t park at the vet next door. There\'s plenty of parking opposite So-Ca on Hedge Street, just around the corner.'},
+    {q:'Where are you?', k:['where','address','location','find you','map','directions','street'],
+     a:'22 Trotter Street, Knysna Central.', link:['Open in Google Maps', MAPS]},
+    {q:'I have a bad back. Can I join?', k:['back','injur','pain','rehab','surgery'],
+     a:'The Back Programme at 9am on weekdays is based on Dr Jeff Winternheimer\'s back programme. CX Fit is not affiliated with Dr Winternheimer. It is for people recovering from a back injury, and anyone wanting a stronger core, glutes and legs. If your doctor or physio has cleared you to train, you\'re welcome to join. If you\'re in acute pain, please see your doctor or physio first.'},
+    {q:'I\'m a beginner. Is that OK?', k:['beginner','new','unfit','never','nervous','first time'],
+     a:'Yes. CX Fit is a no-mirrors gym for real people. Have a look at the First time here? section on the home page, or message Sam with any questions.'},
+    {q:'Do you do personal training?', k:['personal','pt','one-on-one','1-on-1','coach','trainer'],
+     a:'Yes. One-on-one sessions with Sam are R390 for an hour, or R600 for two people training together. Message Sam on WhatsApp to set up a first chat.'}
+  ];
+  var askBtn=document.getElementById('askBtn'), panel=document.getElementById('askPanel'), log=document.getElementById('askLog');
+  var chips=document.getElementById('askChips'), form=document.getElementById('askForm'), input=document.getElementById('askInput');
+  var started=false;
+  function say(text, who, link){
+    var m=document.createElement('div'); m.className='msg '+who; m.textContent=text;
+    if(link){ var a=document.createElement('a'); a.href=link[1]; a.textContent=link[0]+' →'; m.appendChild(document.createElement('br')); m.appendChild(a); }
+    log.appendChild(m); log.scrollTop=log.scrollHeight;
+  }
+  function answer(item){ say(item.a,'bot',item.link); }
+  function findAnswer(text){
+    var t=' '+text.toLowerCase()+' ', best=null, bestScore=0;
+    FAQ.forEach(function(f){
+      var sc=0; f.k.forEach(function(k){ if(k.length<3 ? new RegExp('\\b'+k+'\\b').test(t) : t.indexOf(k)>-1) sc++; });
+      if(sc>bestScore){ bestScore=sc; best=f; }
+    });
+    return best;
+  }
+  function openPanel(){
+    panel.hidden=false; askBtn.setAttribute('aria-expanded','true'); document.getElementById('fabs').hidden=true;
+    if(!started){
+      started=true;
+      say('Hi! Pick a question below or type your own.','bot');
+      FAQ.forEach(function(f){
+        var b=document.createElement('button'); b.type='button'; b.className='ask-chip'; b.textContent=f.q;
+        b.addEventListener('click',function(){ say(f.q,'me'); answer(f); });
+        chips.appendChild(b);
+      });
+    }
+    setTimeout(function(){ input.focus(); },50);
+  }
+  function closePanel(){ panel.hidden=true; askBtn.setAttribute('aria-expanded','false'); document.getElementById('fabs').hidden=false; askBtn.focus(); }
+  askBtn.addEventListener('click',openPanel);
+  document.getElementById('askClose').addEventListener('click',closePanel);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !panel.hidden) closePanel(); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var text=input.value.trim(); if(!text) return;
+    say(text,'me'); input.value='';
+    var f=findAnswer(text);
+    if(f) answer(f); else say('I don\'t have an answer for that yet. Message Sam on WhatsApp and she\'ll help.','bot');
+  });
+})();
+</script>
+
+</body>
+</html>
